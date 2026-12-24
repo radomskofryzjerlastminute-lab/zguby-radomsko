@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Zguby i zwierzaki – Radomsko i okolice</title>
+<meta name="description" content="Zaginiony pies lub kot, znalezione klucze, zgubiony portfel. Bezpłatne ogłoszenia dla Radomska i okolic.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4a2a8c">
+<meta property="og:title" content="Zguby i zwierzaki – Radomsko">
+<meta property="og:description" content="Zaginiony pies lub kot, znalezione klucze, zgubiony portfel. Bezpłatne ogłoszenia dla Radomska i okolic.">
+<meta property="og:image" content="https://zguby.radomskolastminute.pl/ikona-512.png">
+<meta property="og:url" content="https://zguby.radomskolastminute.pl/">
+<meta property="og:locale" content="pl_PL">
+<link rel="canonical" href="https://zguby.radomskolastminute.pl/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikona-180.png">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header><div class="sr"><img src="ikona.svg" width="52" height="52" alt=""><div><h1>Zguby i zwierzaki</h1><p>Radomsko i okolice</p></div></div></header>
+<nav aria-label="Zakładki"><button type="button" data-v="lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Ogłoszenia</button><button type="button" data-v="dodaj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Dodaj</button><button type="button" data-v="corobic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Co robić?</button><button type="button" data-v="pomoc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.3-1 .8-1 1.700M12 16.800v.1"/></svg>Pomoc</button></nav>
+<main>
+  <noscript><p>Włącz JavaScript, żeby zobaczyć ogłoszenia.</p></noscript>
+  <section id="lista" hidden></section>
+  <section id="jedno" hidden></section>
+  <section id="dodaj" hidden>
+    <h2>Dodaj ogłoszenie</h2>
+    <form id="form" class="pola" novalidate>
+      <fieldset class="wyb"><legend>Co się stało?</legend>
+        <label><input type="radio" name="r" value="zaginal"><i data-rys="rudy"></i><span>Zaginął zwierzak</span></label><label class="zl"><input type="radio" name="r" value="znaleziony"><i data-rys="czarny"></i><span>Znaleziono zwierzaka</span></label>
+        <label><input type="radio" name="r" value="zgubione"><i data-rys="plecak"></i><span>Zgubiona rzecz</span></label><label class="zl"><input type="radio" name="r" value="znalezione"><i data-rys="klucze"></i><span>Znaleziona rzecz</span></label></fieldset>
+      <label>Krótko: kto lub co?<input id="tytul" maxlength="70" placeholder="np. Rudy kot z białą łapką"></label>
+      <label>Gdzie?<input id="gdzie" maxlength="90" placeholder="np. Radomsko, okolice ul. Piastowskiej"></label>
+      <label>Kiedy?<input id="kiedy" type="date"></label>
+      <label>Opis (niekoniecznie)<textarea id="opis" maxlength="600"></textarea></label>
+      <p class="cicho" id="rada"></p>
+      <label>Zdjęcie (niekoniecznie)<input id="foto" type="file" accept="image/*"></label>
+      <div id="podglad"></div>
+      <label>Twój telefon<input id="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="16"></label>
+      <label class="zgoda"><input id="zgoda" type="checkbox"><span>Mam 18 lat. Zgadzam się, żeby ogłoszenie z moim telefonem było widoczne publicznie przez 30 dni.</span></label>
+      <p id="blad" class="blad" role="alert"></p>
+      <button class="kup wys" id="wyslij">Wyślij do sprawdzenia</button>
+    </form>
+    <div id="poslane"></div>
+  </section>
+  <section id="corobic" hidden>
+    <h2>Co zrobić najpierw?</h2>
+    <div class="karta"><i data-rys="schron"></i><div><h3>Zaginął Ci pies lub kot</h3><p>Zadzwoń do schroniska w Radomsku, ul. Spacerowa 118. Telefon działa w godzinach pracy.</p><div class="bil"><a class="kup" href="tel:+48501272431">501 272 431</a><a class="kup" href="tel:+48515866954">515 866 954</a></div><p>Zapytaj też najbliższych weterynarzy. Ma czip? Sprawdź, czy w bazie jest Twój aktualny numer.</p></div></div>
+    <div class="karta"><i data-rys="blaka"></i><div><h3>Błąka się bezdomne zwierzę</h3><p>W Radomsku zgłoś to do Urzędu Miasta, Wydział Bezpieczeństwa i Porządku. Schronisko przyjeżdża dopiero na jego zlecenie.</p><div class="bil"><a class="kup" href="tel:+48446810000">44 681 00 00</a></div><p>Poza miastem zadzwoń do urzędu swojej gminy.</p><p class="cicho">Rannego lub agresywnego zwierzęcia nie dotykaj. Zapytaj weterynarza, czy odczyta czip.</p></div></div>
+    <div class="karta"><i data-rys="rzecz"></i><div><h3>Znalazłeś cudzą rzecz</h3><p>Biuro Rzeczy Znalezionych, Starostwo Powiatowe, ul. Leszka Czarnego 22, I piętro.</p><div class="bil"><a class="kup" href="tel:+48446858925">44 685 89 25</a></div><p>Dowód, kartę płatniczą lub prawo jazdy oddaj na policję albo do urzędu. Nie pokazuj ich na zdjęciu.</p></div></div>
+    <p class="uw">Nie płać z góry za „odnalezienie”. Oszuści dzwonią do osób, które dały ogłoszenie, i proszą o przelew lub kod BLIK.</p>
+  </section>
+  <section id="moje" hidden></section>
+  <section id="mod" hidden></section>
+  <section id="pomoc" hidden>
+    <h2>Jak to działa</h2>
+    <p>Każde ogłoszenie najpierw sprawdzamy, dopiero potem je widać. Znika samo po 30 dniach. Dodawanie jest bezpłatne i bez konta.</p>
+    <p>Po wysłaniu dostajesz własny link. Możesz nim oznaczyć „Odnalezione”, przedłużyć albo usunąć ogłoszenie.</p>
+    <h2>Twoje dane</h2>
+    <p>Zapisujemy to, co wpiszesz: opis, miejsce, zdjęcie i telefon. Służą tylko do pokazania ogłoszenia. Usuwamy je dzień po wygaśnięciu albo od razu, gdy usuniesz ogłoszenie. Żeby ograniczyć spam, przez najwyżej kilka dni przechowujemy skrót adresu internetowego.</p>
+    <p>Masz prawo zobaczyć, poprawić i usunąć swoje dane, a także złożyć skargę do Prezesa UODO. Administrator danych: <span id="admin">Radomsko Last Minute</span>, <a href="mailto:kontakt@radomskolastminute.pl">kontakt@radomskolastminute.pl</a>.</p>
+    <h2>Dodaj do ekranu telefonu</h2>
+    <p><b>Android (Chrome):</b> menu ⋮, potem „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.</p>
+    <p><b>iPhone (Safari):</b> „Udostępnij”, potem „Do ekranu początkowego”.</p>
+    <h2>Kontakt</h2>
+    <p><a href="mailto:kontakt@radomskolastminute.pl">kontakt@radomskolastminute.pl</a></p>
+    <p><a href="https://aplikacje.radomskolastminute.pl/">Wszystkie aplikacje Radomsko Last Minute</a></p>
+    <p><a href="https://buycoffee.to/kawadlalastminute" target="_blank" rel="noopener">Postaw kawę</a></p>
+  </section>
+</main>
+<script src="ustawienia.js?v=1"></script>
+<script src="rysunki.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
