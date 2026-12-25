@@ -54,6 +54,12 @@ $("foto").addEventListener("change", function () {
   i.onload = function () { var m = 900, q = .75, t; do { var s = Math.min(1, m / Math.max(i.width, i.height)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(i.width * s)); c.height = Math.max(1, Math.round(i.height * s)); var k = c.getContext("2d"); k.fillStyle = "#fff"; k.fillRect(0, 0, c.width, c.height); k.drawImage(i, 0, 0, c.width, c.height); t = c.toDataURL("image/jpeg", q); m *= .8; q = Math.max(.5, q - .08); } while (t.length > 250000 && m > 250); URL.revokeObjectURL(u); FOTO = t; $("podglad").innerHTML = '<img class="duze" style="max-height:240px" alt="Podgląd zdjęcia" src="' + t + '">'; };
   i.onerror = function () { URL.revokeObjectURL(u); $("blad").textContent = "Tego zdjęcia nie da się otworzyć. Wybierz inne, najlepiej JPG."; $("foto").value = ""; }; i.src = u;
 });
+/* zdjęcie od asystenta: otwiera formularz z wybranym rodzajem ogłoszenia. Nic się nie wysyła bez przycisku „Wyślij”. */
+window.MINUTEK_FOTO = { co: ["Zaginął zwierzak", "Znaleziono zwierzaka", "Zgubiona rzecz", "Znaleziona rzecz"], pytanie: "Co się stało?", daj: function (f, n) {
+  document.querySelectorAll(".wyb label").forEach(function (l) { l.hidden = false; }); $("poslane").innerHTML = ""; $("form").hidden = false; location.hash = "z-dodaj"; scrollTo(0, 0);
+  var r = document.querySelector("[value=" + ["zaginal", "znaleziony", "zgubione", "znalezione"][n] + "]"); r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true }));
+  try { var t = new DataTransfer(); t.items.add(f); $("foto").files = t.files; $("foto").dispatchEvent(new Event("change")); } catch (x) { $("blad").textContent = "Dodaj zdjęcie w polu „Zdjęcie”."; }
+} };
 var BL = { zguby_limit: "Z tego internetu wysłano dziś już 5 ogłoszeń. Spróbuj jutro.", zguby_pelno: "Czeka teraz bardzo dużo ogłoszeń. Spróbuj później.", zguby_data: "Sprawdź datę." };
 $("form").addEventListener("submit", function (x) {
   x.preventDefault(); var r = document.querySelector("[name=r]:checked"), t = $("tel").value.replace(/\D/g, "").replace(/^(0048|48)(?=\d{9}$)/, ""), b = "", id = "";
